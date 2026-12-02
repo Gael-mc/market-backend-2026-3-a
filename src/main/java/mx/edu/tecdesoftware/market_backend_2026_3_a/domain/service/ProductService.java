@@ -34,6 +34,14 @@ public class ProductService {
         return productRepository.save(product);
     }
 
+    // Hito 2 (PUT): actualiza el producto si existe; si no, regresa vacío
+    public Optional<Product> update(int productId, Product product) {
+        return getProduct(productId).map(existing -> {
+            product.setProductId(productId);
+            return productRepository.save(product);
+        });
+    }
+
     // Regresa true si el producto existía y se eliminó, false si no existe
     public boolean delete(int productId) {
         return getProduct(productId).map(product -> {

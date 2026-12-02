@@ -92,6 +92,42 @@ public class ProductController {
         return new ResponseEntity<>(productService.save(product), HttpStatus.CREATED);
     }
 
+    @PutMapping("/{id}")
+    @Operation(
+            summary = "Update a product",
+            description = "Update an existing product (name, category, price, stock, image) and return it",
+            requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                    required = true,
+                    content = @Content(
+                            mediaType = "application/json",
+                            examples = @ExampleObject(
+                                    name = "Example product",
+                                    value = """
+                                            {
+                                              "name": "Super Mario Bros. Wonder",
+                                              "categoryId": 2,
+                                              "price": 1099.0,
+                                              "stock": 45,
+                                              "active": true,
+                                              "imageUrl": "https://TU_PROYECTO.supabase.co/storage/v1/object/public/productos/mario-wonder.png"
+                                            }
+                                            """
+                            )
+                    )
+            )
+    )
+    @ApiResponse(responseCode = "200", description = "Product updated")
+    @ApiResponse(responseCode = "404", description = "Product not found")
+    @ApiResponse(responseCode = "500", description = "Internal server error")
+    public ResponseEntity<Product> update(
+            @Parameter(description = "ID of the product to be updated", example = "7", required = true)
+            @PathVariable("id") int productId,
+            @RequestBody Product product) {
+        return productService.update(productId, product)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
     @DeleteMapping("/{id}")
     @Operation(summary = "Delete a product by ID",
             description = "Delete a product if it exists")
