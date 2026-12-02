@@ -8,6 +8,8 @@ public class Product {
     private Double price;
     private Integer stock;
     private Boolean active;
+    // Hito 2: URL de la imagen del producto (Supabase Storage)
+    private String imageUrl;
     private Category category;
 
     public Integer getProductId() {
@@ -56,6 +58,14 @@ public class Product {
 
     public void setActive(Boolean active) {
         this.active = active;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
     public Category getCategory() {

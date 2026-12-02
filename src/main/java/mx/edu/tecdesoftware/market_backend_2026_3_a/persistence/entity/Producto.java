@@ -27,6 +27,10 @@ public class Producto {
 
     private Boolean estado;
 
+    // Hito 2: URL pública de la imagen en Supabase Storage (columna image_url)
+    @Column(name = "image_url")
+    private String imageUrl;
+
     @ManyToOne
     @JoinColumn(name = "id_categoria", insertable = false, updatable = false)
     private Categoria categoria;
@@ -85,6 +89,14 @@ public class Producto {
 
     public void setEstado(Boolean estado) {
         this.estado = estado;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
     public Categoria getCategoria() {
